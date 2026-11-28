@@ -106,8 +106,8 @@ func main() {
 | **Protection** | Built-in adblock, tracker blocking, and malicious script blocking |
 | **AI** | act, extract, observe, and autonomous agents with any LLM |
 | **Recording** | Full screencast capture with interaction replay |
-| **Scale** | 100 concurrent sessions, zero cold start |
-| **Speed** | Pre-warmed browsers ready in milliseconds |
+| **Scale** | Up to 1,000 open sessions per account |
+| **Speed** | Median 1,069 ms from opening the socket to a page ready for commands (50 rounds, 2026-11-17) |
 
 ## Structured Data, Nothing Declared
 
