@@ -1,19 +1,26 @@
 import type { ProtocolAdapter } from '../protocol/protocol-adapter.js';
 import type { LLMProvider } from './llm-provider.js';
 import { truncateHtml } from '../utils/html.js';
-import type { z } from 'zod';
+
+/**
+ * A schema that validates data. Any Zod schema fits, whatever its version, and
+ * so does any object with a `parse` method that throws on invalid data.
+ */
+export interface Schema<T> {
+  parse(data: unknown): T;
+}
 
 /**
  * Extract structured data from the page.
  *
  * Takes a screenshot + HTML, sends to LLM with the instruction and optional
- * Zod schema, returns parsed and validated data.
+ * schema, returns parsed and validated data.
  */
 export async function extract<T>(
   adapter: ProtocolAdapter,
   llm: LLMProvider,
   instruction: string,
-  schema?: z.ZodType<T>,
+  schema?: Schema<T>,
 ): Promise<T> {
   // Capture page state
   const [screenshot, html, url, title] = await Promise.all([
@@ -56,7 +63,7 @@ Return ONLY a valid JSON object. No prose, no markdown.`;
     },
   ]);
 
-  // Validate with Zod if schema provided
+  // Validate if a schema was provided
   if (schema) {
     return schema.parse(result);
   }

@@ -11,7 +11,7 @@ import { observe, type ObserveResult } from './ai/observe.js';
 import { extract } from './ai/extract.js';
 import { Agent, type AgentOptions, type AgentResult } from './ai/agent.js';
 import { logger, type LogLevel } from './utils/logger.js';
-import type { z } from 'zod';
+import type { Schema } from './ai/extract.js';
 
 export interface SpiderBrowserOptions {
   /** Spider API key (required). */
@@ -298,7 +298,7 @@ export class SpiderBrowser {
    */
   async extract<T>(
     instruction: string,
-    options?: { schema?: z.ZodType<T> },
+    options?: { schema?: Schema<T> },
   ): Promise<T> {
     this.requireLLM();
     return this.withRetry(() =>
