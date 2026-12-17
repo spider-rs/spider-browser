@@ -89,7 +89,7 @@ await browser.init();
 await browser.act('Click the "Sign Up" button');
 
 // Structured data extraction
-import { z } from 'zod';
+import { z } from 'zod'; // npm install zod, any version
 const Products = z.array(z.object({ name: z.string(), price: z.string() }));
 const products = await browser.extract('Get all product names and prices', { schema: Products });
 
